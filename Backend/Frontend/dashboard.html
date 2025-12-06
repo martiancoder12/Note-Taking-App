@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes - NoteMaster</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 
+    DASHBOARD STRUCTURE
+    
+    This is the main application interface where users:
+    1. View all their notes
+    2. Create new notes
+    3. Edit existing notes
+    4. Delete notes
+    
+    Protected Route: Users must be logged in (have valid token) to access this
+  -->
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1 class="logo">📝 NoteMaster</h1>
+      </div>
+      <div class="nav-actions">
+        <!-- Display user's name (populated by JavaScript) -->
+        <span id="userName" class="user-name">Loading...</span>
+        <!-- Logout button -->
+        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="dashboard-container">
+    
+    <!-- 
+      NEW NOTE FORM
+      
+      Allows users to create new notes
+      Initially visible - collapses after creating a note
+    -->
+    <div class="note-form-section">
+      <h2>Create New Note</h2>
+      <form id="noteForm" class="note-form">
+        <!-- Title Input -->
+        <div class="form-group">
+          <input 
+            type="text" 
+            id="noteTitle" 
+            placeholder="Note title..."
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <!-- Content Textarea -->
+        <div class="form-group">
+          <textarea 
+            id="noteContent" 
+            placeholder="Write your note here..."
+            rows="6"
+            maxlength="5000"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <span id="formBtnText">Add Note</span>
+          </button>
+          <!-- Cancel button (hidden until editing) -->
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Hidden field to track if we're editing -->
+        <input type="hidden" id="editNoteId" value="">
+      </form>
+    </div>
+
+    <!-- 
+      NOTES DISPLAY SECTION
+      
+      Shows all user's notes
+      Populated dynamically by JavaScript
+    -->
+    <div class="notes-section">
+      <div class="notes-header">
+        <h2>My Notes</h2>
+        <span id="notesCount" class="notes-count">0 notes</span>
+      </div>
+
+      <!-- 
+        Loading State
+        Shown while fetching notes from API
+      -->
+      <div id="loadingState" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your notes...</p>
+      </div>
+
+      <!-- 
+        Empty State
+        Shown when user has no notes yet
+        Hidden by default
+      -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon">📝</div>
+        <h3>No notes yet</h3>
+        <p>Create your first note above to get started!</p>
+      </div>
+
+      <!-- 
+        Notes Grid
+        Container for all note cards
+        Populated by JavaScript
+      -->
+      <div id="notesGrid" class="notes-grid">
+        <!-- Note cards will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+    DELETE CONFIRMATION MODAL
+    
+    Shows when user clicks delete button
+    Asks for confirmation before deleting
+    Hidden by default
+  -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <h3>Delete Note?</h3>
+      <p>Are you sure you want to delete this note? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+        <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+    SUCCESS TOAST NOTIFICATION
+    
+    Shows brief messages for successful actions
+    Example: "Note created successfully!"
+    Hidden by default
+  -->
+  <div id="toast" class="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Load JavaScript -->
+  <script src="app.js"></script>
+  
+  <!-- 
+    INLINE SCRIPT: Initialize Dashboard
+    
+    This runs when the page loads
+    It calls the initDashboard() function from app.js
+  -->
+  <script>
+    // Check if user is authenticated when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      // Verify token exists
+      const token = localStorage.getItem('token');
+      if (!token) {
+        // No token = not logged in → redirect to login page
+        window.location.href = '/';
+      } else {
+        // Token exists → initialize dashboard
+        initDashboard();
+      }
+    });
+  </script>
+</body>
+</html>

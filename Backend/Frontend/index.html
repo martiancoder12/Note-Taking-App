@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteMaster - Your Digital Notebook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 
+    LANDING PAGE STRUCTURE
+    
+    This page serves two purposes:
+    1. Allow existing users to log in
+    2. Allow new users to register
+    
+    We use a "toggle" system where only one form shows at a time
+   -->
+  
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1 class="logo">📝 NoteMaster</h1>
+      <p class="tagline">Capture your thoughts, organize your life</p>
+    </div>
+
+    <!-- 
+      LOGIN FORM
+      
+      This form collects email and password
+      When submitted, JavaScript sends data to POST /api/auth/login
+    -->
+    <div id="loginForm" class="form-container active">
+      <h2>Welcome Back</h2>
+      <p class="form-subtitle">Sign in to access your notes</p>
+      
+      <form id="login" autocomplete="off">
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            name="email" 
+            placeholder="your.email@example.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            name="password" 
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          Sign In
+        </button>
+
+        <!-- Error Message Display -->
+        <!-- Hidden by default, shown when login fails -->
+        <div id="loginError" class="error-message"></div>
+      </form>
+
+      <!-- Toggle to Registration -->
+      <p class="toggle-form">
+        Don't have an account? 
+        <a href="#" id="showRegister">Create one</a>
+      </p>
+    </div>
+
+    <!-- 
+      REGISTRATION FORM
+      
+      This form collects name, email, and password
+      When submitted, JavaScript sends data to POST /api/auth/register
+      Initially hidden (no 'active' class)
+    -->
+    <div id="registerForm" class="form-container">
+      <h2>Create Account</h2>
+      <p class="form-subtitle">Join NoteMaster today</p>
+      
+      <form id="register" autocomplete="off">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="registerName">Name</label>
+          <input 
+            type="text" 
+            id="registerName" 
+            name="name" 
+            placeholder="John Doe"
+            required
+            autocomplete="name"
+            minlength="2"
+            maxlength="50"
+          >
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            name="email" 
+            placeholder="your.email@example.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input 
+            type="password" 
+            id="registerPassword" 
+            name="password" 
+            placeholder="At least 6 characters"
+            required
+            autocomplete="new-password"
+            minlength="6"
+          >
+          <small class="input-hint">Must be at least 6 characters</small>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          Create Account
+        </button>
+
+        <!-- Error Message Display -->
+        <div id="registerError" class="error-message"></div>
+      </form>
+
+      <!-- Toggle to Login -->
+      <p class="toggle-form">
+        Already have an account? 
+        <a href="#" id="showLogin">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 
+    JAVASCRIPT
+    
+    Load app.js which contains all the frontend logic:
+    - Form submission handling
+    - API calls
+    - Token storage
+    - Redirects
+  -->
+  <script src="app.js"></script>
+</body>
+</html>
